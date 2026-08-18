@@ -1,0 +1,61 @@
+.toggleBtn {
+  position: fixed;
+  bottom: 80px;
+  left: 60px;
+  background-color: rgba(10, 10, 10, 0.7);
+  border: 1px solid var(--theme-border);
+  border-radius: 4px;
+  color: var(--theme-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.6rem 1rem;
+  z-index: 100;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 768px) {
+  .toggleBtn {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin: 1.5rem 0;
+  }
+}
+
+.toggleBtn:hover {
+  color: var(--color-white);
+  border-color: var(--theme-accent);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 10px rgba(255, 255, 255, 0.02);
+}
+
+.iconContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--theme-accent);
+  transition: color 0.8s;
+}
+
+.playingIcon {
+  animation: pulseLines 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLines {
+  0% { transform: scaleY(0.9); }
+  100% { transform: scaleY(1.1); }
+}
+
+.mutedIcon {
+  opacity: 0.7;
+}
+
+.labelText {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}

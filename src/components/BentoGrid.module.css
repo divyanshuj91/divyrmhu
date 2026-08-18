@@ -1,0 +1,240 @@
+.section {
+  position: relative;
+  background-color: #f8fafc;
+  color: #0f172a;
+  padding: 6rem 2.5rem 8rem 2.5rem;
+  z-index: 30;
+  border-top: 1px solid #e2e8f0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  margin-bottom: 4rem;
+  text-align: left;
+}
+
+.kicker {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #bc1a1a;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.headline {
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #0f172a;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.15rem;
+  color: #64748b;
+  max-width: 650px;
+  line-height: 1.6;
+}
+
+/* Bento Box Grid */
+.bentoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .bentoGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .bentoGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bentoCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  position: relative;
+  overflow: hidden;
+}
+
+.bentoCard:hover {
+  transform: translateY(-4px);
+  border-color: #bc1a1a;
+  box-shadow: 0 12px 30px rgba(188, 26, 26, 0.08);
+}
+
+.cardLarge {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 420px;
+}
+
+@media (max-width: 960px) {
+  .cardLarge {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .cardLarge {
+    grid-column: span 1;
+  }
+}
+
+.cardMedium {
+  grid-column: span 1;
+  min-height: 260px;
+}
+
+.cardSmall {
+  grid-column: span 1;
+  min-height: 220px;
+}
+
+.cardHeader {
+  margin-bottom: 1rem;
+}
+
+.cardTag {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bc1a1a;
+  font-weight: 800;
+  background-color: rgba(188, 26, 26, 0.08);
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.cardTitle {
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: 0.02em;
+}
+
+.cardDesc {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+/* Micro Code snippet illustration */
+.codeSnippetBox {
+  background-color: #0f172a;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 0.8rem;
+  margin-top: 1rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.codeHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 0.5rem;
+}
+
+.codeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #475569;
+}
+
+.codeTitle {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+.codeContent {
+  color: #38bdf8;
+  margin: 0;
+  overflow-x: auto;
+}
+
+/* Metric badge */
+.metricBadge {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.metricValue {
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #bc1a1a;
+}
+
+.metricLabel {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+/* FPS Graphic */
+.fpsGraphic {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 60px;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.fpsBar {
+  flex: 1;
+  background: linear-gradient(180deg, #bc1a1a 0%, #e2e8f0 100%);
+  border-radius: 4px;
+}
+
+.fpsLabel {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #bc1a1a;
+  margin-left: 0.5rem;
+  text-transform: uppercase;
+}

@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+:root {
+  --color-ink: #050505;
+  --color-charcoal: #121212;
+  --color-parchment: #f4f1ea;
+  --color-gold: #d4af37;
+  --color-red: #bc1a1a;
+  --color-white: #ffffff;
+  
+  /* Theme transitionable variables */
+  --theme-bg: var(--color-ink);
+  --theme-panel: #141414;
+  --theme-accent: var(--color-gold);
+  --theme-text: #e6e4de;
+  --theme-text-muted: #8a8882;
+  --theme-border: #2a2a2a;
+  --theme-overlay: rgba(0, 0, 0, 0.85);
+
+  --font-serif: 'Futura', 'Futura-Medium', var(--font-jost), sans-serif;
+  --font-body: 'Futura', 'Futura-Medium', var(--font-jost), sans-serif;
+  --font-sans: 'Futura', 'Futura-Medium', var(--font-jost), sans-serif;
+}
+
+/* Stance specific theme color variable overrides */
+.stance-stone {
+  --theme-bg: #0d0d0d;
+  --theme-panel: #161616;
+  --theme-accent: #8c8c8c; /* Slate/Stone gray */
+  --theme-text: #e0e0e0;
+  --theme-text-muted: #737373;
+  --theme-border: #2c2c2c;
+  --theme-overlay: rgba(5, 5, 5, 0.9);
+}
+
+.stance-water {
+  --theme-bg: #070f1a; /* Ocean depth */
+  --theme-panel: #0d1a2d;
+  --theme-accent: #4aa3df; /* Flowing blue */
+  --theme-text: #e2f0fb;
+  --theme-text-muted: #628bb0;
+  --theme-border: #163252;
+  --theme-overlay: rgba(3, 7, 13, 0.9);
+}
+
+.stance-wind {
+  --theme-bg: #0a1209; /* Forest shadow */
+  --theme-panel: #132412;
+  --theme-accent: #d4af37; /* Ginkgo golden yellow */
+  --theme-text: #f0f7ef;
+  --theme-text-muted: #749672;
+  --theme-border: #1e3d1c;
+  --theme-overlay: rgba(4, 9, 4, 0.9);
+}
+
+.stance-moon {
+  --theme-bg: #120718; /* Moon shadow / twilight */
+  --theme-panel: #1f0d2a;
+  --theme-accent: #bc1a1a; /* Blood red */
+  --theme-text: #f9f2fc;
+  --theme-text-muted: #8b6b9e;
+  --theme-border: #3b1652;
+  --theme-overlay: rgba(8, 3, 11, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--color-ink);
+  color: #e6e4de;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-border);
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent);
+}
+
+/* Typography Helper Classes */
+.font-serif-title {
+  font-family: var(--font-serif);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.font-body-text {
+  font-family: var(--font-body);
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* Cinematic Letterbox Effects */
+.letterbox-top, .letterbox-bottom {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background-color: var(--color-ink);
+  z-index: 100;
+  transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  pointer-events: none;
+}
+.letterbox-top {
+  top: 0;
+}
+.letterbox-bottom {
+  bottom: 0;
+}
+
+.cinematic-mode .letterbox-top {
+  transform: translateY(0);
+}
+.cinematic-mode .letterbox-bottom {
+  transform: translateY(0);
+}
+
+/* Hidden letterbox when disabled */
+.normal-mode .letterbox-top {
+  transform: translateY(-100%);
+}
+.normal-mode .letterbox-bottom {
+  transform: translateY(100%);
+}
+
+/* Canvas Particle Styling */
+.particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Ink Bleed Transition Overlay */
+.ink-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle, var(--theme-accent) 0%, transparent 70%);
+  mix-blend-mode: color-burn;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.ink-overlay.bleeding {
+  opacity: 0.45;
+  animation: inkBleed 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom Slash Animation */
+.sword-slash-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.sword-slash-line {
+  position: absolute;
+  top: 50%;
+  left: -100%;
+  width: 300%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--theme-accent), var(--color-white), var(--theme-accent), transparent);
+  transform: translateY(-50%) rotate(-15deg);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+}
+
+.slashed .sword-slash-line {
+  animation: slashEffect 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.slashed-shake {
+  animation: cameraShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Animation Keyframes */
+@keyframes inkBleed {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5) rotate(15deg);
+  }
+}
+
+@keyframes slashEffect {
+  0% {
+    left: -150%;
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 150%;
+    opacity: 0;
+  }
+}
+
+@keyframes cameraShake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 1px, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, -2px, -1px); }
+  40%, 60% { transform: translate3d(4px, 2px, 1px); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Japanese Brush-Stroke Text Shadow */
+.brush-text {
+  text-shadow: 0 0 1px rgba(0, 0, 0, 0.8), 
+               -2px -2px 0px rgba(0, 0, 0, 0.2), 
+               2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+.parchment-texture {
+  background-color: var(--color-parchment);
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.02) 2px, transparent 0);
+  background-size: 8px 8px, 16px 16px;
+  background-position: 0 0, 4px 4px;
+}

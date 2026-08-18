@@ -1,0 +1,335 @@
+.hudContainer {
+  position: fixed;
+  bottom: 80px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 100;
+  pointer-events: auto;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (max-width: 768px) {
+  .hudContainer {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    align-items: center;
+    margin: 2.5rem 0;
+    width: 100%;
+  }
+}
+
+.wheel {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Outer rings of the HUD */
+.outerRing {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--theme-border);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: rotateClockwise 25s linear infinite;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.15;
+  transform: scale(0.65);
+}
+
+.innerRing {
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+@keyframes rotateClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Core central circular button indicator */
+.core {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  border: 2px solid var(--theme-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.coreLabel {
+  font-family: var(--font-sans);
+  font-size: 0.45rem;
+  letter-spacing: 0.08em;
+  color: var(--theme-text-muted);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.activeKanji {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--theme-accent);
+  transition: color 0.8s;
+  line-height: 1.15;
+}
+
+.coreHint {
+  font-family: var(--font-sans);
+  font-size: 0.42rem;
+  letter-spacing: 0.05em;
+  color: var(--theme-accent);
+  font-weight: 700;
+  opacity: 0.7;
+  animation: pulseHint 1.5s ease-in-out infinite alternate;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+@keyframes pulseHint {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+
+/* Individual Stance Buttons (All centered at 50%, 50% by default) */
+.stanceBtn {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a09e96;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 6;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+  
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stanceBtn.active {
+  color: var(--color-ink);
+  background-color: var(--theme-accent);
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 15px var(--theme-accent);
+}
+
+/* Expanded cardinal coordinates based purely on Y/X translations */
+.expanded .outerRing {
+  opacity: 1;
+  transform: scale(1);
+  border-color: var(--theme-accent);
+}
+
+.expanded .innerRing {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.expanded .core {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+.expanded .stanceBtn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Animate buttons outward using translate offsets from center */
+.stone {
+  /* Default collapsed position */
+  transform: translate(-50%, -50%) scale(0.1);
+}
+.expanded .stone {
+  transform: translate(-50%, calc(-50% - 64px)) scale(1);
+}
+.expanded .stone:hover {
+  transform: translate(-50%, calc(-50% - 64px)) scale(1.15);
+  color: var(--color-white);
+  border-color: var(--theme-accent);
+  background-color: #1a1a1a;
+}
+
+.water {
+  transform: translate(-50%, -50%) scale(0.1);
+}
+.expanded .water {
+  transform: translate(calc(-50% + 64px), -50%) scale(1);
+}
+.expanded .water:hover {
+  transform: translate(calc(-50% + 64px), -50%) scale(1.15);
+  color: var(--color-white);
+  border-color: var(--theme-accent);
+  background-color: #1a1a1a;
+}
+
+.wind {
+  transform: translate(-50%, -50%) scale(0.1);
+}
+.expanded .wind {
+  transform: translate(-50%, calc(-50% + 64px)) scale(1);
+}
+.expanded .wind:hover {
+  transform: translate(-50%, calc(-50% + 64px)) scale(1.15);
+  color: var(--color-white);
+  border-color: var(--theme-accent);
+  background-color: #1a1a1a;
+}
+
+.moon {
+  transform: translate(-50%, -50%) scale(0.1);
+}
+.expanded .moon {
+  transform: translate(calc(-50% - 64px), -50%) scale(1);
+}
+.expanded .moon:hover {
+  transform: translate(calc(-50% - 64px), -50%) scale(1.15);
+  color: var(--color-white);
+  border-color: var(--theme-accent);
+  background-color: #1a1a1a;
+}
+
+.kanji {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Tooltip Labels (Positioned OUTWARDS from the buttons) */
+.stanceLabel {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--theme-accent);
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  font-weight: 700;
+  background-color: var(--color-ink);
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--theme-border);
+  white-space: nowrap;
+}
+
+/* Tooltips pointing OUTWARDS from the wheel */
+.stone .stanceLabel {
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+}
+.stone:hover .stanceLabel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.water .stanceLabel {
+  left: 50px;
+  top: 50%;
+  transform: translateY(-50%) translateX(5px);
+}
+.water:hover .stanceLabel {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.wind .stanceLabel {
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-5px);
+}
+.wind:hover .stanceLabel {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.moon .stanceLabel {
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-5px);
+}
+.moon:hover .stanceLabel {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Stance Descriptions */
+.descriptionPanel {
+  margin-top: 1.5rem;
+  max-width: 260px;
+  text-align: right;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(10px);
+  max-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .descriptionPanel {
+    text-align: center;
+    max-width: 90%;
+    margin-top: 1rem;
+  }
+}
+
+.expanded .descriptionPanel {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 100px;
+}
+
+.stanceTitle {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--theme-text);
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.stanceDesc {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--theme-text-muted);
+}

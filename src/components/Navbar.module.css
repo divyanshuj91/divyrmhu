@@ -1,0 +1,150 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 500;
+  padding: 1.25rem 2.5rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.scrolledNavbar {
+  padding: 0.85rem 2.5rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.darkNavbar {
+  color: #ffffff;
+}
+
+.darkNavbar.scrolledNavbar {
+  background: rgba(5, 5, 5, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lightNavbar {
+  color: #0f172a;
+}
+
+.lightNavbar.scrolledNavbar {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.navContainer {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brandIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #bc1a1a 0%, #d4af37 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(188, 26, 26, 0.4);
+}
+
+.stringWave {
+  width: 14px;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 1px;
+  position: relative;
+}
+
+.stringWave::before,
+.stringWave::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #ffffff;
+  border-radius: 1px;
+}
+.stringWave::before {
+  top: -4px;
+}
+.stringWave::after {
+  top: 4px;
+}
+
+.brandName {
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Outlined Skill Hub Button */
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.skillHubBtn {
+  background: transparent;
+  padding: 0.55rem 1.35rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+.darkNavbar .skillHubBtn {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.darkNavbar .skillHubBtn:hover {
+  border-color: var(--color-gold, #d4af37);
+  background-color: rgba(212, 175, 55, 0.1);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+.lightNavbar .skillHubBtn {
+  border-color: rgba(15, 23, 42, 0.25);
+}
+
+.lightNavbar .skillHubBtn:hover {
+  border-color: #bc1a1a;
+  background-color: rgba(188, 26, 26, 0.05);
+  color: #bc1a1a;
+  box-shadow: 0 0 15px rgba(188, 26, 26, 0.15);
+}
+
+.btnDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #bc1a1a;
+  box-shadow: 0 0 8px #bc1a1a;
+}

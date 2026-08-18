@@ -1,0 +1,124 @@
+.container {
+  width: 100%;
+  position: relative;
+  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.darkTheme {
+  background-color: #050505;
+  color: #ffffff;
+}
+
+.lightTheme {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Hero Section */
+.heroSection {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8rem 2rem 4rem 2rem;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.heroHeader {
+  text-align: center;
+  z-index: 20;
+  max-width: 800px;
+  pointer-events: none;
+}
+
+.heroKicker {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-gold, #d4af37);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-family: var(--font-serif), var(--font-sans), sans-serif;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.heroSubtitle {
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: #94a3b8;
+  font-weight: 300;
+  max-width: 550px;
+  margin: 0 auto 3rem auto;
+  line-height: 1.6;
+}
+
+.scrollBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.75;
+}
+
+.scrollText {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #bc1a1a;
+  font-weight: 800;
+}
+
+.scrollLine {
+  width: 2px;
+  height: 45px;
+  background: linear-gradient(180deg, #bc1a1a 0%, transparent 100%);
+  animation: pulseLine 2s infinite ease-in-out;
+}
+
+@keyframes pulseLine {
+  0%, 100% {
+    transform: scaleY(0.7);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* 3D Katana Canvas Container */
+.katanaCanvasContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Spacer for smooth scroll transition */
+.scrollSpacer {
+  height: 60vh;
+  width: 100%;
+  pointer-events: none;
+}
